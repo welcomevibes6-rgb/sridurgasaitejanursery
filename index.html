@@ -124,6 +124,72 @@
                 animation: none !important;
             }
         }
+
+        /* Complete Image Card Slide-In Animations (Our Beautiful Collections) */
+        .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-left {
+            opacity: 0;
+            transform: translate3d(-56px, 28px, 0) scale(0.95);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+                        border-color 0.4s ease;
+            will-change: opacity, transform;
+        }
+
+        .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-right {
+            opacity: 0;
+            transform: translate3d(56px, 28px, 0) scale(0.95);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+                        border-color 0.4s ease;
+            will-change: opacity, transform;
+        }
+
+        .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-visible {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) scale(1) !important;
+        }
+
+        .card-anim-delay-1 { transition-delay: 0.05s; }
+        .card-anim-delay-2 { transition-delay: 0.22s; }
+        .card-anim-delay-3 { transition-delay: 0.06s; }
+        .card-anim-delay-4 { transition-delay: 0.22s; }
+        .card-anim-delay-5 { transition-delay: 0.38s; }
+
+        @media (hover: hover) and (pointer: fine) {
+            .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-visible:hover {
+                transform: translate3d(0, -10px, 0) scale(1.01) !important;
+                box-shadow: 0 26px 54px rgba(18, 44, 24, 0.24), 0 8px 20px rgba(0, 0, 0, 0.08);
+                border-color: rgba(255, 255, 255, 0.95);
+                transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.35s ease;
+                transition-delay: 0s !important;
+            }
+
+            .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-visible:hover .collection-card-img {
+                transform: scale(1.07);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-left {
+                transform: translate3d(-28px, 20px, 0) scale(0.96);
+            }
+
+            .collections-showcase-grid .collection-hero-card.collection-card-anim.reveal-right {
+                transform: translate3d(28px, 20px, 0) scale(0.96);
+            }
+
+            .card-anim-delay-1,
+            .card-anim-delay-2,
+            .card-anim-delay-3,
+            .card-anim-delay-4,
+            .card-anim-delay-5 {
+                transition-delay: 0.05s;
+            }
+        }
     </style>
 
     <!-- LocalBusiness Schema -->
@@ -505,10 +571,10 @@
             </div>
 
             <!-- Five Premium Plant Category Cards (Asymmetric Layout) -->
-            <div class="collections-showcase-grid stagger-group">
+            <div class="collections-showcase-grid">
 
                 <!-- Image 1 – Avenue Plants (Prominent) -->
-                <div class="collection-hero-card card-prominent card-outdoor reveal-left delay-1">
+                <div class="collection-hero-card card-prominent card-outdoor collection-card-anim reveal-left card-anim-delay-1" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="collection-card-img-wrap">
                         <img src="image%20copy%20160.png" alt="Avenue Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
                         <div class="collection-card-overlay"></div>
@@ -524,7 +590,7 @@
                 </div>
 
                 <!-- Image 2 – Indoor Plants (Prominent) -->
-                <div class="collection-hero-card card-prominent card-indoor reveal-right delay-2">
+                <div class="collection-hero-card card-prominent card-indoor collection-card-anim reveal-right card-anim-delay-2" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="collection-card-img-wrap">
                         <img src="image%20copy%20161.png" alt="Indoor Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
                         <div class="collection-card-overlay"></div>
@@ -540,7 +606,7 @@
                 </div>
 
                 <!-- Image 3 – Flowering Plants (Complementary) -->
-                <div class="collection-hero-card card-complementary card-flowering reveal-left delay-3">
+                <div class="collection-hero-card card-complementary card-flowering collection-card-anim reveal-left card-anim-delay-3" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="collection-card-img-wrap">
                         <img src="image%20copy%20162.png" alt="Flowering Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
                         <div class="collection-card-overlay"></div>
@@ -556,7 +622,7 @@
                 </div>
 
                 <!-- Image 4 – Ficus Plants (Complementary) -->
-                <div class="collection-hero-card card-complementary card-ficus reveal-scale delay-4">
+                <div class="collection-hero-card card-complementary card-ficus collection-card-anim reveal-right card-anim-delay-4" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="collection-card-img-wrap">
                         <img src="3.png" onerror="this.onerror=null;this.src='image%20copy%203.png';" alt="Ficus Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
                         <div class="collection-card-overlay"></div>
@@ -572,7 +638,7 @@
                 </div>
 
                 <!-- Image 5 – Fruit Plants (Complementary) -->
-                <div class="collection-hero-card card-complementary card-fruit reveal-right delay-5">
+                <div class="collection-hero-card card-complementary card-fruit collection-card-anim reveal-left card-anim-delay-5" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="collection-card-img-wrap">
                         <img src="image%20copy%20118.png" alt="Fruit Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
                         <div class="collection-card-overlay"></div>
