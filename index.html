@@ -40,6 +40,92 @@
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css?v=3.2">
 
+    <!-- Plant Heading Floating Slide Animations -->
+    <style id="nursery-heading-animations">
+        @keyframes headingGentleFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0);
+            }
+            50% {
+                transform: translate3d(0, -4px, 0);
+            }
+        }
+
+        .plant-heading-anim.reveal-left,
+        .plant-sub-anim.reveal-left {
+            opacity: 0;
+            transform: translate3d(-38px, 18px, 0) scale(0.96);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .plant-heading-anim.reveal-right,
+        .plant-sub-anim.reveal-right {
+            opacity: 0;
+            transform: translate3d(38px, 18px, 0) scale(0.96);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .heading-float-inner {
+            display: inline-block;
+            max-width: 100%;
+            will-change: transform;
+        }
+
+        .plant-heading-anim.reveal-visible .heading-float-inner {
+            animation: headingGentleFloat 4.2s ease-in-out 0.9s infinite;
+        }
+
+        /* One-by-one staggered delays on desktop */
+        .cat-delay-1 { transition-delay: 0.08s; }
+        .cat-sub-delay-1 { transition-delay: 0.20s; }
+        .cat-delay-2 { transition-delay: 0.28s; }
+        .cat-sub-delay-2 { transition-delay: 0.40s; }
+        .cat-delay-3 { transition-delay: 0.10s; }
+        .cat-sub-delay-3 { transition-delay: 0.22s; }
+        .cat-delay-4 { transition-delay: 0.28s; }
+        .cat-sub-delay-4 { transition-delay: 0.40s; }
+        .cat-delay-5 { transition-delay: 0.46s; }
+        .cat-sub-delay-5 { transition-delay: 0.58s; }
+
+        @media (max-width: 768px) {
+            .plant-heading-anim.reveal-left,
+            .plant-sub-anim.reveal-left {
+                transform: translate3d(-24px, 14px, 0) scale(0.97);
+            }
+
+            .plant-heading-anim.reveal-right,
+            .plant-sub-anim.reveal-right {
+                transform: translate3d(24px, 14px, 0) scale(0.97);
+            }
+
+            .cat-delay-1,
+            .cat-delay-2,
+            .cat-delay-3,
+            .cat-delay-4,
+            .cat-delay-5 {
+                transition-delay: 0.08s;
+            }
+
+            .cat-sub-delay-1,
+            .cat-sub-delay-2,
+            .cat-sub-delay-3,
+            .cat-sub-delay-4,
+            .cat-sub-delay-5 {
+                transition-delay: 0.20s;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .plant-heading-anim.reveal-visible .heading-float-inner {
+                animation: none !important;
+            }
+        }
+    </style>
+
     <!-- LocalBusiness Schema -->
     <script type="application/ld+json">
     {
@@ -241,192 +327,87 @@
             </div>
         </div>
     </section>
-    <!-- ==================== PLANT VARIETIES — MAIN SECTION ==================== -->
-    <section class="varieties-section" id="varieties">
-        <div class="container">
-            <!-- New Section Introduction -->
-            <div class="collections-intro">
-                <div class="collections-eyebrow reveal-init">
-                    <span class="collections-eyebrow-leaf"><i class="fas fa-leaf"></i></span>
-                    <span>GROWN WITH LOVE • ROOTED IN NATURE</span>
-                    <span class="collections-eyebrow-leaf"><i class="fas fa-leaf"></i></span>
-                </div>
-                <h2 class="collections-heading reveal-init delay-1">Our Beautiful Collections</h2>
-                <p class="collections-quote reveal-init delay-2">“Every plant has a story. Find the perfect green companion for your space.”</p>
-                <div class="collections-heading-divider reveal-init delay-3">
-                    <span class="divider-line"></span>
-                    <i class="fas fa-seedling divider-icon"></i>
-                    <span class="divider-line"></span>
-                </div>
-            </div>
 
-            <!-- Five Premium Plant Category Cards (Asymmetric Layout) -->
-            <div class="collections-showcase-grid stagger-group">
-
-                <!-- Image 1 – Outdoor Plants (Prominent) -->
-                <div class="collection-hero-card card-prominent card-outdoor reveal-left delay-1">
-                    <div class="collection-card-img-wrap">
-                        <img src="image%20copy%20160.png" alt="Outdoor Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
-                        <div class="collection-card-overlay"></div>
-                    </div>
-                    <div class="collection-card-content">
-                        <h3 class="collection-card-title">Outdoor Plants</h3>
-                        <p class="collection-card-sub">Bring your outdoor spaces to life.</p>
-                        <a href="#collection=outdoor" class="collection-card-btn" data-category="outdoor">
-                            <span class="collection-btn-text">Explore Collection</span>
-                            <span class="collection-btn-arrow">→</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Image 2 – Indoor Plants (Prominent) -->
-                <div class="collection-hero-card card-prominent card-indoor reveal-right delay-2">
-                    <div class="collection-card-img-wrap">
-                        <img src="image%20copy%20161.png" alt="Indoor Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
-                        <div class="collection-card-overlay"></div>
-                    </div>
-                    <div class="collection-card-content">
-                        <h3 class="collection-card-title">Indoor Plants</h3>
-                        <p class="collection-card-sub">Little greens, beautiful living.</p>
-                        <a href="#collection=indoor" class="collection-card-btn" data-category="indoor">
-                            <span class="collection-btn-text">Explore Collection</span>
-                            <span class="collection-btn-arrow">→</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Image 3 – Flowering Plants (Complementary) -->
-                <div class="collection-hero-card card-complementary card-flowering reveal-left delay-3">
-                    <div class="collection-card-img-wrap">
-                        <img src="image%20copy%20162.png" alt="Flowering Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
-                        <div class="collection-card-overlay"></div>
-                    </div>
-                    <div class="collection-card-content">
-                        <h3 class="collection-card-title">Flowering Plants</h3>
-                        <p class="collection-card-sub">A little colour, a lot of happiness.</p>
-                        <a href="#collection=flowering" class="collection-card-btn" data-category="flowering">
-                            <span class="collection-btn-text">Explore Collection</span>
-                            <span class="collection-btn-arrow">→</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Image 4 – Ficus Plants (Complementary) -->
-                <div class="collection-hero-card card-complementary card-ficus reveal-scale delay-4">
-                    <div class="collection-card-img-wrap">
-                        <img src="3.png" onerror="this.onerror=null;this.src='image%20copy%203.png';" alt="Ficus Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
-                        <div class="collection-card-overlay"></div>
-                    </div>
-                    <div class="collection-card-content">
-                        <h3 class="collection-card-title">Ficus Plants</h3>
-                        <p class="collection-card-sub">Natural beauty in every leaf.</p>
-                        <a href="#collection=ficus" class="collection-card-btn" data-category="ficus">
-                            <span class="collection-btn-text">Explore Collection</span>
-                            <span class="collection-btn-arrow">→</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Image 5 – Fruit Plants (Complementary) -->
-                <div class="collection-hero-card card-complementary card-fruit reveal-right delay-5">
-                    <div class="collection-card-img-wrap">
-                        <img src="image%20copy%20118.png" alt="Fruit Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
-                        <div class="collection-card-overlay"></div>
-                    </div>
-                    <div class="collection-card-content">
-                        <h3 class="collection-card-title">Fruit Plants</h3>
-                        <p class="collection-card-sub">Grow something beautiful.</p>
-                        <a href="#collection=fruit" class="collection-card-btn" data-category="fruit">
-                            <span class="collection-btn-text">Explore Collection</span>
-                            <span class="collection-btn-arrow">→</span>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ==================== FICUS PLANTS SHOWCASE ==================== -->
-    <section class="ficus-section">
+    <!-- ==================== IMPORTED & EXOTIC VARIETIES SHOWCASE ==================== -->
+    <section class="ficus-section" id="imported-exotic">
         <div class="container">
 
             <!-- Section Header -->
             <div class="ficus-header">
                 <div class="ficus-eyebrow reveal-init">
                     <span class="ficus-eyebrow-leaf"><i class="fas fa-seedling"></i></span>
-                    <span>A LITTLE TOUCH OF GREEN</span>
+                    <span>IMPORTED &amp; EXOTIC COLLECTION</span>
                     <span class="ficus-eyebrow-leaf"><i class="fas fa-seedling"></i></span>
                 </div>
-                <h2 class="ficus-heading reveal-init delay-1">Ficus Plants</h2>
-                <p class="ficus-subtitle reveal-init delay-2">Bring home the beauty of nature with our charming collection of indoor greenery.</p>
+                <h2 class="ficus-heading plant-heading-anim reveal-left delay-1"><span class="heading-float-inner">Imported Varieties &amp; Exotic Varieties</span></h2>
+                <p class="ficus-subtitle plant-sub-anim reveal-left delay-2">Discover an exclusive collection of imported and exotic plants, bringing unique beauty and elegance to your garden and living spaces.</p>
             </div>
 
         </div>
 
         <!-- Scrolling Plant Carousel (full-width, outside container) -->
+        <!-- Ready for future replacement of images and plant names per card -->
         <div class="ficus-track-wrap reveal-fade delay-3">
             <div class="ficus-track" id="ficusTrack">
                 <!-- Group A (12 cards = 2 sets of 6) -->
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%202.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%202.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%203.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%203.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%204.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%204.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%205.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%205.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%206.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%206.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%207.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%207.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%202.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%202.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%203.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%203.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%204.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%204.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%205.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%205.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%206.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%206.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="ficus-card">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%207.png" alt="Ficus Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%207.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
 
@@ -500,6 +481,112 @@
                 <i class="fas fa-leaf ficus-quote-leaf ficus-quote-leaf--l"></i>
                 <p>"A little greenery brings a little more happiness into every space."</p>
                 <i class="fas fa-leaf ficus-quote-leaf ficus-quote-leaf--r"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PLANT VARIETIES — MAIN SECTION ==================== -->
+    <section class="varieties-section" id="varieties">
+        <div class="container">
+            <!-- New Section Introduction -->
+            <div class="collections-intro">
+                <div class="collections-eyebrow reveal-init">
+                    <span class="collections-eyebrow-leaf"><i class="fas fa-leaf"></i></span>
+                    <span>GROWN WITH LOVE • ROOTED IN NATURE</span>
+                    <span class="collections-eyebrow-leaf"><i class="fas fa-leaf"></i></span>
+                </div>
+                <h2 class="collections-heading plant-heading-anim reveal-right delay-1"><span class="heading-float-inner">Our Beautiful Collections</span></h2>
+                <p class="collections-quote plant-sub-anim reveal-right delay-2">“Every plant has a story. Find the perfect green companion for your space.”</p>
+                <div class="collections-heading-divider reveal-init delay-3">
+                    <span class="divider-line"></span>
+                    <i class="fas fa-seedling divider-icon"></i>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+
+            <!-- Five Premium Plant Category Cards (Asymmetric Layout) -->
+            <div class="collections-showcase-grid stagger-group">
+
+                <!-- Image 1 – Avenue Plants (Prominent) -->
+                <div class="collection-hero-card card-prominent card-outdoor reveal-left delay-1">
+                    <div class="collection-card-img-wrap">
+                        <img src="image%20copy%20160.png" alt="Avenue Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
+                        <div class="collection-card-overlay"></div>
+                    </div>
+                    <div class="collection-card-content">
+                        <h3 class="collection-card-title plant-heading-anim reveal-left cat-delay-1"><span class="heading-float-inner">Avenue Plants</span></h3>
+                        <p class="collection-card-sub plant-sub-anim reveal-left cat-sub-delay-1">Outdoor • Avenue • Palms</p>
+                        <a href="#collection=outdoor" class="collection-card-btn" data-category="outdoor">
+                            <span class="collection-btn-text">Explore Collection</span>
+                            <span class="collection-btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image 2 – Indoor Plants (Prominent) -->
+                <div class="collection-hero-card card-prominent card-indoor reveal-right delay-2">
+                    <div class="collection-card-img-wrap">
+                        <img src="image%20copy%20161.png" alt="Indoor Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
+                        <div class="collection-card-overlay"></div>
+                    </div>
+                    <div class="collection-card-content">
+                        <h3 class="collection-card-title plant-heading-anim reveal-right cat-delay-2"><span class="heading-float-inner">Indoor Plants</span></h3>
+                        <p class="collection-card-sub plant-sub-anim reveal-right cat-sub-delay-2">Little greens, beautiful living.</p>
+                        <a href="#collection=indoor" class="collection-card-btn" data-category="indoor">
+                            <span class="collection-btn-text">Explore Collection</span>
+                            <span class="collection-btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image 3 – Flowering Plants (Complementary) -->
+                <div class="collection-hero-card card-complementary card-flowering reveal-left delay-3">
+                    <div class="collection-card-img-wrap">
+                        <img src="image%20copy%20162.png" alt="Flowering Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
+                        <div class="collection-card-overlay"></div>
+                    </div>
+                    <div class="collection-card-content">
+                        <h3 class="collection-card-title plant-heading-anim reveal-left cat-delay-3"><span class="heading-float-inner">Flowering Plants</span></h3>
+                        <p class="collection-card-sub plant-sub-anim reveal-left cat-sub-delay-3">A little colour, a lot of happiness.</p>
+                        <a href="#collection=flowering" class="collection-card-btn" data-category="flowering">
+                            <span class="collection-btn-text">Explore Collection</span>
+                            <span class="collection-btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image 4 – Ficus Plants (Complementary) -->
+                <div class="collection-hero-card card-complementary card-ficus reveal-scale delay-4">
+                    <div class="collection-card-img-wrap">
+                        <img src="3.png" onerror="this.onerror=null;this.src='image%20copy%203.png';" alt="Ficus Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
+                        <div class="collection-card-overlay"></div>
+                    </div>
+                    <div class="collection-card-content">
+                        <h3 class="collection-card-title plant-heading-anim reveal-right cat-delay-4"><span class="heading-float-inner">Ficus Plants</span></h3>
+                        <p class="collection-card-sub plant-sub-anim reveal-right cat-sub-delay-4">Natural beauty in every leaf.</p>
+                        <a href="#collection=ficus" class="collection-card-btn" data-category="ficus">
+                            <span class="collection-btn-text">Explore Collection</span>
+                            <span class="collection-btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image 5 – Fruit Plants (Complementary) -->
+                <div class="collection-hero-card card-complementary card-fruit reveal-right delay-5">
+                    <div class="collection-card-img-wrap">
+                        <img src="image%20copy%20118.png" alt="Fruit Plants Collection" class="collection-card-img" loading="lazy" decoding="async">
+                        <div class="collection-card-overlay"></div>
+                    </div>
+                    <div class="collection-card-content">
+                        <h3 class="collection-card-title plant-heading-anim reveal-left cat-delay-5"><span class="heading-float-inner">Fruit Plants</span></h3>
+                        <p class="collection-card-sub plant-sub-anim reveal-left cat-sub-delay-5">Grow something beautiful.</p>
+                        <a href="#collection=fruit" class="collection-card-btn" data-category="fruit">
+                            <span class="collection-btn-text">Explore Collection</span>
+                            <span class="collection-btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
