@@ -249,9 +249,9 @@
 
         .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim {
             opacity: 0;
-            transform: translate3d(-68px, 24px, 0) scale(0.95);
-            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+            transform: translate3d(110px, 22px, 0) scale(0.95);
+            transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
                         box-shadow 0.4s ease,
                         border-color 0.35s ease,
                         background 0.35s ease;
@@ -260,7 +260,7 @@
 
         .exotic-gallery-row.stagger-group.in-view > .ficus-card.exotic-card-anim:not(.reveal-visible) {
             opacity: 0;
-            transform: translate3d(-68px, 24px, 0) scale(0.95);
+            transform: translate3d(110px, 22px, 0) scale(0.95);
         }
 
         .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim.reveal-visible {
@@ -268,7 +268,7 @@
             transform: translate3d(0, 0, 0) scale(1) !important;
         }
 
-        /* Sequential right-sliding stagger added smoothly on top of stagger-group */
+        /* Sequential right-to-left stagger added smoothly on top of stagger-group */
         .exotic-delay-1 { transition-delay: 0.00s; }
         .exotic-delay-2 { transition-delay: 0.07s; }
         .exotic-delay-3 { transition-delay: 0.14s; }
@@ -319,7 +319,7 @@
 
             .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim,
             .exotic-gallery-row.stagger-group.in-view > .ficus-card.exotic-card-anim:not(.reveal-visible) {
-                transform: translate3d(-36px, 18px, 0) scale(0.96);
+                transform: translate3d(56px, 18px, 0) scale(0.96);
             }
         }
     </style>
