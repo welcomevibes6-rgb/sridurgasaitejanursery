@@ -190,6 +190,125 @@
                 transition-delay: 0.05s;
             }
         }
+
+        /* Imported & Exotic Varieties 9-Image Gallery */
+        .exotic-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .exotic-gallery-grid .ficus-card {
+            width: 100%;
+            flex: none;
+        }
+
+        .exotic-gallery-grid .ficus-card-img-wrap {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+        }
+
+        .exotic-gallery-grid .ficus-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-left {
+            opacity: 0;
+            transform: translate3d(-48px, 24px, 0) scale(0.95);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.4s ease,
+                        border-color 0.35s ease,
+                        background 0.35s ease;
+            will-change: opacity, transform;
+        }
+
+        .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-right {
+            opacity: 0;
+            transform: translate3d(48px, 24px, 0) scale(0.95);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.4s ease,
+                        border-color 0.35s ease,
+                        background 0.35s ease;
+            will-change: opacity, transform;
+        }
+
+        .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-visible {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) scale(1) !important;
+        }
+
+        .exotic-delay-a { transition-delay: 0.05s; }
+        .exotic-delay-b { transition-delay: 0.18s; }
+        .exotic-delay-c { transition-delay: 0.31s; }
+
+        @media (hover: hover) and (pointer: fine) {
+            .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-visible:hover {
+                transform: translate3d(0, -8px, 0) scale(1.02) !important;
+                box-shadow: 0 18px 38px rgba(45, 60, 40, 0.16);
+                border-color: rgba(74, 115, 66, 0.38);
+                background: #FFFFFF;
+                transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.4s ease,
+                            border-color 0.3s ease,
+                            background 0.3s ease;
+                transition-delay: 0s !important;
+            }
+
+            .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-visible:hover .ficus-card-img {
+                transform: scale(1.06);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .exotic-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .exotic-delay-a { transition-delay: 0.05s; }
+            .exotic-delay-b { transition-delay: 0.17s; }
+            .exotic-delay-c { transition-delay: 0.05s; }
+        }
+
+        @media (max-width: 768px) {
+            .exotic-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .exotic-gallery-grid .ficus-card {
+                padding: 8px;
+                border-radius: 16px;
+            }
+
+            .exotic-gallery-grid .ficus-card-img-wrap {
+                border-radius: 12px;
+            }
+
+            .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-left {
+                transform: translate3d(-24px, 18px, 0) scale(0.96);
+            }
+
+            .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-right {
+                transform: translate3d(24px, 18px, 0) scale(0.96);
+            }
+
+            .exotic-delay-a,
+            .exotic-delay-b,
+            .exotic-delay-c {
+                transition-delay: 0.05s;
+            }
+        }
     </style>
 
     <!-- LocalBusiness Schema -->
@@ -411,131 +530,52 @@
 
         </div>
 
-        <!-- Scrolling Plant Carousel (full-width, outside container) -->
-        <!-- Ready for future replacement of images and plant names per card -->
-        <div class="ficus-track-wrap reveal-fade delay-3">
-            <div class="ficus-track" id="ficusTrack">
-                <!-- Group A (12 cards = 2 sets of 6) -->
-                <div class="ficus-card">
+        <!-- Imported & Exotic Varieties 9-Image Gallery -->
+        <div class="container">
+            <div class="exotic-gallery-grid">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-a" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%202.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20195.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-b" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%203.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20200.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-c" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%204.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20201.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-a" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%205.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20202.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-b" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%206.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20203.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-c" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%207.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20204.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-a" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%202.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20205.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-b" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%203.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20206.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-c" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%204.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%205.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%206.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%207.png" alt="Imported &amp; Exotic Plant Specimen" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-
-                <!-- Group B (exact clone of Group A for seamless infinite loop) -->
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%202.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%203.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%204.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%205.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%206.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%207.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%202.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%203.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%204.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%205.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%206.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card" aria-hidden="true">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%207.png" alt="" class="ficus-card-img" loading="lazy" decoding="async">
+                        <img src="image%20copy%20207.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
