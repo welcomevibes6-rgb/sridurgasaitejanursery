@@ -191,7 +191,7 @@
             }
         }
 
-        /* Imported & Exotic Varieties 9-Image Gallery */
+        /* Imported & Exotic Varieties 8-Image Gallery */
         .exotic-gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -222,20 +222,9 @@
 
         .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-left {
             opacity: 0;
-            transform: translate3d(-48px, 24px, 0) scale(0.95);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.4s ease,
-                        border-color 0.35s ease,
-                        background 0.35s ease;
-            will-change: opacity, transform;
-        }
-
-        .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-right {
-            opacity: 0;
-            transform: translate3d(48px, 24px, 0) scale(0.95);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+            transform: translate3d(-60px, 24px, 0) scale(0.95);
+            transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
                         box-shadow 0.4s ease,
                         border-color 0.35s ease,
                         background 0.35s ease;
@@ -247,9 +236,14 @@
             transform: translate3d(0, 0, 0) scale(1) !important;
         }
 
-        .exotic-delay-a { transition-delay: 0.05s; }
-        .exotic-delay-b { transition-delay: 0.18s; }
-        .exotic-delay-c { transition-delay: 0.31s; }
+        .exotic-delay-1 { transition-delay: 0.06s; }
+        .exotic-delay-2 { transition-delay: 0.24s; }
+        .exotic-delay-3 { transition-delay: 0.42s; }
+        .exotic-delay-4 { transition-delay: 0.20s; }
+        .exotic-delay-5 { transition-delay: 0.38s; }
+        .exotic-delay-6 { transition-delay: 0.56s; }
+        .exotic-delay-7 { transition-delay: 0.14s; }
+        .exotic-delay-8 { transition-delay: 0.32s; }
 
         @media (hover: hover) and (pointer: fine) {
             .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-visible:hover {
@@ -275,9 +269,19 @@
                 gap: 18px;
             }
 
-            .exotic-delay-a { transition-delay: 0.05s; }
-            .exotic-delay-b { transition-delay: 0.17s; }
-            .exotic-delay-c { transition-delay: 0.05s; }
+            .exotic-delay-1,
+            .exotic-delay-3,
+            .exotic-delay-5,
+            .exotic-delay-7 {
+                transition-delay: 0.06s;
+            }
+
+            .exotic-delay-2,
+            .exotic-delay-4,
+            .exotic-delay-6,
+            .exotic-delay-8 {
+                transition-delay: 0.24s;
+            }
         }
 
         @media (max-width: 768px) {
@@ -296,17 +300,21 @@
             }
 
             .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-left {
-                transform: translate3d(-24px, 18px, 0) scale(0.96);
+                transform: translate3d(-28px, 18px, 0) scale(0.96);
             }
 
-            .exotic-gallery-grid .ficus-card.exotic-card-anim.reveal-right {
-                transform: translate3d(24px, 18px, 0) scale(0.96);
+            .exotic-delay-1,
+            .exotic-delay-3,
+            .exotic-delay-5,
+            .exotic-delay-7 {
+                transition-delay: 0.06s;
             }
 
-            .exotic-delay-a,
-            .exotic-delay-b,
-            .exotic-delay-c {
-                transition-delay: 0.05s;
+            .exotic-delay-2,
+            .exotic-delay-4,
+            .exotic-delay-6,
+            .exotic-delay-8 {
+                transition-delay: 0.22s;
             }
         }
     </style>
@@ -530,50 +538,45 @@
 
         </div>
 
-        <!-- Imported & Exotic Varieties 9-Image Gallery -->
+        <!-- Imported & Exotic Varieties 8-Image Gallery -->
         <div class="container">
             <div class="exotic-gallery-grid">
-                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-a" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-1" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20195.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-b" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-2" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20200.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-c" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-3" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20201.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-a" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-4" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20202.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-b" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20203.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-c" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-5" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20204.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-a" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-6" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20205.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-right exotic-delay-b" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-7" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20206.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-c" onmouseenter="this.style.transitionDelay='0s'">
+                <div class="ficus-card exotic-card-anim reveal-left exotic-delay-8" onmouseenter="this.style.transitionDelay='0s'">
                     <div class="ficus-card-img-wrap">
                         <img src="image%20copy%20207.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
                     </div>
