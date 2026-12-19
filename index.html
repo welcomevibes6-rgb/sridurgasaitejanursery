@@ -191,55 +191,88 @@
             }
         }
 
-        /* Imported & Exotic Varieties 8-Image Single Horizontal Row */
-        .exotic-scroll-wrap {
+        /* Imported & Exotic Varieties Continuous Right-to-Left Marquee */
+        @keyframes exoticScrollLeft {
+            0% {
+                transform: translate3d(0%, 0, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        @keyframes exoticCardFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0);
+            }
+            50% {
+                transform: translate3d(0, -5px, 0);
+            }
+        }
+
+        .exotic-marquee-wrap {
             width: 100%;
             max-width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 24px max(24px, calc((100vw - 1200px) / 2)) 36px;
+            overflow: hidden;
+            padding: 24px 0 36px;
             position: relative;
             z-index: 1;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(59, 99, 56, 0.28) transparent;
+            mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
         }
 
-        .exotic-scroll-wrap::-webkit-scrollbar {
-            height: 6px;
+        .exotic-marquee-track {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0;
+            width: max-content;
+            animation: exoticScrollLeft 42s linear infinite;
+            will-change: transform;
         }
 
-        .exotic-scroll-wrap::-webkit-scrollbar-track {
-            background: transparent;
+        @media (hover: hover) and (pointer: fine) {
+            .exotic-marquee-wrap:hover .exotic-marquee-track {
+                animation-play-state: paused;
+            }
         }
 
-        .exotic-scroll-wrap::-webkit-scrollbar-thumb {
-            background: rgba(59, 99, 56, 0.26);
-            border-radius: 999px;
-        }
-
-        .exotic-gallery-row {
+        .exotic-marquee-group {
             display: flex;
             flex-wrap: nowrap;
             gap: 24px;
-            width: max-content;
-            min-width: 100%;
-            justify-content: center;
+            padding-right: 24px;
             align-items: stretch;
         }
 
-        .exotic-gallery-row .ficus-card {
+        .exotic-card-float {
             flex: 0 0 250px;
             width: 250px;
+            animation: exoticCardFloat 5.6s ease-in-out infinite;
+            will-change: transform;
         }
 
-        .exotic-gallery-row .ficus-card-img-wrap {
+        .exotic-card-float:nth-child(even) {
+            animation-delay: -2.8s;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .exotic-card-float:hover {
+                animation-play-state: paused;
+            }
+        }
+
+        .exotic-marquee-group .ficus-card {
+            width: 100%;
+            flex: none;
+        }
+
+        .exotic-marquee-group .ficus-card-img-wrap {
             width: 100%;
             height: auto;
             aspect-ratio: 4 / 5;
         }
 
-        .exotic-gallery-row .ficus-card-img {
+        .exotic-marquee-group .ficus-card-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -247,79 +280,47 @@
             display: block;
         }
 
-        .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim {
-            opacity: 0;
-            transform: translate3d(110px, 22px, 0) scale(0.95);
-            transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.4s ease,
-                        border-color 0.35s ease,
-                        background 0.35s ease;
-            will-change: opacity, transform;
-        }
-
-        .exotic-gallery-row.stagger-group.in-view > .ficus-card.exotic-card-anim:not(.reveal-visible) {
-            opacity: 0;
-            transform: translate3d(110px, 22px, 0) scale(0.95);
-        }
-
-        .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim.reveal-visible {
-            opacity: 1 !important;
-            transform: translate3d(0, 0, 0) scale(1) !important;
-        }
-
-        /* Sequential right-to-left stagger added smoothly on top of stagger-group */
-        .exotic-delay-1 { transition-delay: 0.00s; }
-        .exotic-delay-2 { transition-delay: 0.07s; }
-        .exotic-delay-3 { transition-delay: 0.14s; }
-        .exotic-delay-4 { transition-delay: 0.21s; }
-        .exotic-delay-5 { transition-delay: 0.28s; }
-        .exotic-delay-6 { transition-delay: 0.35s; }
-        .exotic-delay-7 { transition-delay: 0.42s; }
-        .exotic-delay-8 { transition-delay: 0.49s; }
-
-        @media (hover: hover) and (pointer: fine) {
-            .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim.reveal-visible:hover {
-                transform: translate3d(0, -8px, 0) scale(1.02) !important;
-                box-shadow: 0 18px 38px rgba(45, 60, 40, 0.16);
-                border-color: rgba(74, 115, 66, 0.38);
-                background: #FFFFFF;
-                transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                            box-shadow 0.4s ease,
-                            border-color 0.3s ease,
-                            background 0.3s ease;
-                transition-delay: 0s !important;
-            }
-
-            .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim.reveal-visible:hover .ficus-card-img {
-                transform: scale(1.06);
-            }
-        }
-
         @media (max-width: 768px) {
-            .exotic-scroll-wrap {
-                padding: 18px 16px 28px;
+            .exotic-marquee-wrap {
+                padding: 18px 0 28px;
+                mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
             }
 
-            .exotic-gallery-row {
+            .exotic-marquee-track {
+                animation-duration: 32s;
+            }
+
+            .exotic-marquee-group {
                 gap: 16px;
-                justify-content: flex-start;
+                padding-right: 16px;
             }
 
-            .exotic-gallery-row .ficus-card {
+            .exotic-card-float {
                 flex: 0 0 185px;
                 width: 185px;
+            }
+
+            .exotic-marquee-group .ficus-card {
                 padding: 9px;
                 border-radius: 18px;
             }
 
-            .exotic-gallery-row .ficus-card-img-wrap {
+            .exotic-marquee-group .ficus-card-img-wrap {
                 border-radius: 13px;
             }
+        }
 
-            .exotic-gallery-row.stagger-group > .ficus-card.exotic-card-anim,
-            .exotic-gallery-row.stagger-group.in-view > .ficus-card.exotic-card-anim:not(.reveal-visible) {
-                transform: translate3d(56px, 18px, 0) scale(0.96);
+        @media (prefers-reduced-motion: reduce) {
+            .exotic-marquee-wrap {
+                overflow-x: auto;
+                mask-image: none;
+                -webkit-mask-image: none;
+            }
+
+            .exotic-marquee-track,
+            .exotic-card-float {
+                animation: none !important;
             }
         }
     </style>
@@ -543,47 +544,126 @@
 
         </div>
 
-        <!-- Imported & Exotic Varieties 8-Image Single Horizontal Row -->
-        <div class="exotic-scroll-wrap">
-            <div class="exotic-gallery-row stagger-group">
-                <div class="ficus-card exotic-card-anim exotic-delay-1" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20195.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+        <!-- Imported & Exotic Varieties Continuous Right-to-Left Marquee -->
+        <div class="exotic-marquee-wrap reveal-fade delay-3">
+            <div class="exotic-marquee-track">
+                <!-- Primary Sequence (8 HD Images) -->
+                <div class="exotic-marquee-group">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20195.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20200.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20201.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20202.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20204.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20205.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20206.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20207.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-2" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20200.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+
+                <!-- Seamless Loop Clone (Exact duplicate for uninterrupted right-to-left loop) -->
+                <div class="exotic-marquee-group" aria-hidden="true">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20195.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-3" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20201.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20200.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-4" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20202.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20201.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-5" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20204.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20202.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-6" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20205.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20204.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-7" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20206.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20205.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="ficus-card exotic-card-anim exotic-delay-8" onmouseenter="this.style.transitionDelay='0s'">
-                    <div class="ficus-card-img-wrap">
-                        <img src="image%20copy%20207.png" alt="Imported &amp; Exotic Plant Variety" class="ficus-card-img" loading="lazy" decoding="async">
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20206.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exotic-card-float">
+                        <div class="ficus-card">
+                            <div class="ficus-card-img-wrap">
+                                <img src="image%20copy%20207.png" alt="" class="ficus-card-img" loading="eager" decoding="async">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
