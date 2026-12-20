@@ -682,36 +682,49 @@ function initPlantsCollection() {
 // ==========================================
 // 7. OUR GREEN GALLERY
 // ==========================================
-function renderGallery() {
+let currentGalleryCols = 0;
+
+function renderGallery(force = false) {
     const grid = document.getElementById('galleryGrid');
     if (!grid) return;
 
+    const colCount = window.innerWidth <= 1024 ? 2 : 3;
+    if (!force && currentGalleryCols === colCount && grid.children.length > 0) return;
+    currentGalleryCols = colCount;
+
     grid.innerHTML = '';
 
-    GALLERY_ITEMS.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'gallery-item gallery-pop-hidden';
+    // Balanced asymmetric column assignments (exact natural ratios, zero cropping, flush ends)
+    const columnAssignments = colCount === 3
+        ? [[0, 4, 5], [1, 6, 8, 10], [2, 3, 7, 9]]
+        : [[0, 3, 5, 7, 9], [1, 2, 4, 6, 8, 10]];
 
-        const encodedSrc = encodeURI(item.src);
-        card.innerHTML = `
-            <div class="gallery-item-inner">
-                <img src="${encodedSrc}" alt="${item.title} - Sri Durga Sai Teja Nursery" class="gallery-item-img" loading="lazy" decoding="async">
-                <div class="gallery-zoom-badge">
-                    <i class="fas fa-expand-alt"></i>
+    const colClasses = colCount === 3
+        ? ['gallery-col-large', 'gallery-col-small', 'gallery-col-medium']
+        : ['gallery-col-wide', 'gallery-col-compact'];
+
+    columnAssignments.forEach((indices, colIdx) => {
+        const col = document.createElement('div');
+        col.className = `gallery-masonry-col ${colClasses[colIdx]}`;
+
+        indices.forEach((idx) => {
+            const item = GALLERY_ITEMS[idx];
+            if (!item) return;
+
+            const card = document.createElement('figure');
+            card.className = 'gallery-item gallery-pop-hidden';
+
+            const encodedSrc = encodeURI(item.src);
+            card.innerHTML = `
+                <div class="gallery-item-inner">
+                    <img src="${encodedSrc}" alt="${item.title} - Sri Durga Sai Teja Nursery" class="gallery-item-img" loading="lazy" decoding="async">
                 </div>
-            </div>
-        `;
+            `;
 
-        card.addEventListener('click', () => {
-            const list = GALLERY_ITEMS.map(f => ({
-                src: encodeURI(f.src),
-                title: f.title,
-                category: f.sub
-            }));
-            openLightbox(idx, list);
+            col.appendChild(card);
         });
 
-        grid.appendChild(card);
+        grid.appendChild(col);
     });
 
     // Smooth sequential scroll-triggered pop-up reveal when Our Green Gallery enters viewport
@@ -721,7 +734,7 @@ function renderGallery() {
         const galleryObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const delay = (gIdx % 6) * 85;
+                    const delay = (gIdx % 6) * 90;
                     gIdx++;
                     setTimeout(() => {
                         entry.target.classList.remove('gallery-pop-hidden');
@@ -735,6 +748,10 @@ function renderGallery() {
         galleryCards.forEach(c => c.classList.remove('gallery-pop-hidden'));
     }
 }
+
+window.addEventListener('resize', () => {
+    renderGallery(false);
+});
 
 function initGalleryFilter() {
     const buttons = document.querySelectorAll('.gallery-filter-tabs .tab-btn');
