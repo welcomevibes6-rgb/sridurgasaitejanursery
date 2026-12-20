@@ -23,18 +23,21 @@ const NURSERY_CONFIG = {
 
 // ==========================================
 // 2. DEDICATED PLANTS COLLECTION DATA
-// Organized by category pills: All, Outdoor Plants, Indoor Plants, Flowering Plants, Fruit Plants, Ficus
+// Organized by category pills: All, Outdoor Plants, Avenue Plants, Indoor Plants, Palm Varieties, Flowering Plants, Fruit Plants, Ficus
 // ==========================================
 const PLANTS_COLLECTION_DATA = {
     outdoor: {
         title: "Outdoor Plants",
         emoji: "🌳",
         images: [
-            ...Array.from({ length: 13 }, (_, i) => `image copy ${90 + i}.png`),
-            ...Array.from({ length: 29 }, (_, i) => `image copy ${41 + i}.png`),
-            ...Array.from({ length: 20 }, (_, i) => `image copy ${70 + i}.png`),
+            ...Array.from({ length: 12 }, (_, i) => `image copy ${91 + i}.png`),
             "image copy 160.png"
         ]
+    },
+    avenue: {
+        title: "Avenue Plants",
+        emoji: "🌳",
+        images: Array.from({ length: 29 }, (_, i) => `image copy ${41 + i}.png`)
     },
     indoor: {
         title: "Indoor Plants",
@@ -43,6 +46,11 @@ const PLANTS_COLLECTION_DATA = {
             ...Array.from({ length: 29 }, (_, i) => `image copy ${12 + i}.png`),
             "image copy 161.png"
         ]
+    },
+    palm: {
+        title: "Palm Varieties",
+        emoji: "🌴",
+        images: Array.from({ length: 21 }, (_, i) => `image copy ${70 + i}.png`)
     },
     flowering: {
         title: "Flowering Plants",
@@ -53,18 +61,11 @@ const PLANTS_COLLECTION_DATA = {
             { src: "image copy 171.png", name: "Bulb Sampangi Plant" },
             { src: "image copy 172.png", name: "Pink December Flower Plant" },
             { src: "image copy 173.png", name: "Ixora Red Plant" },
-            { src: "image copy 174.png", name: "Hibiscus Hybrid Red" },
             { src: "image copy 175.png", name: "Dixie Pink" },
             { src: "image copy 176.png", name: "Nerium Red Plant" },
-            { src: "image copy 177.png", name: "Hibiscus White Plant" },
             { src: "image copy 178.png", name: "Tecoma Golden Yellow" },
             { src: "image copy 179.png", name: "Nerium Oleander Pink" },
-            { src: "image copy 180.png", name: "Chrysanthemum Pink" },
-            { src: "image copy 181.png", name: "White Chrysanthemum" },
-            { src: "image copy 182.png", name: "Yellow Chrysanthemum" },
-            { src: "image copy 183.png", name: "Ruby Red Chrysanthemum" },
             { src: "image copy 184.png", name: "Ixora Pink Plant" },
-            { src: "image copy 185.png", name: "Chrysanthemum Purple" },
             { src: "image copy 186.png", name: "Parijat" },
             { src: "image copy 187.png", name: "Cristata Lavender" },
             { src: "image copy 188.png", name: "Singapuri Ixora Sandal" },
@@ -74,10 +75,7 @@ const PLANTS_COLLECTION_DATA = {
             { src: "image copy 192.png", name: "Plumeria Alba" },
             { src: "image copy 193.png", name: "Plumeria Obtusa" },
             { src: "image copy 194.png", name: "Allamanda Purple" },
-            { src: "image copy 196.png", name: "Marigold Yellow" },
-            { src: "image copy 197.png", name: "Chrysanthemum Sevanthi" },
-            { src: "image copy 198.png", name: "Sevanthi Paper Yellow" },
-            { src: "image copy 199.png", name: "Chrysanthemum Kashmir Red" }
+            { src: "image copy 197.png", name: "Chrysanthemum Sevanthi" }
         ]
     },
     fruit: {
@@ -126,18 +124,11 @@ const FLOWERING_PLANTS_MAP = {
     "image copy 171.png": "Bulb Sampangi Plant",
     "image copy 172.png": "Pink December Flower Plant",
     "image copy 173.png": "Ixora Red Plant",
-    "image copy 174.png": "Hibiscus Hybrid Red",
     "image copy 175.png": "Dixie Pink",
     "image copy 176.png": "Nerium Red Plant",
-    "image copy 177.png": "Hibiscus White Plant",
     "image copy 178.png": "Tecoma Golden Yellow",
     "image copy 179.png": "Nerium Oleander Pink",
-    "image copy 180.png": "Chrysanthemum Pink",
-    "image copy 181.png": "White Chrysanthemum",
-    "image copy 182.png": "Yellow Chrysanthemum",
-    "image copy 183.png": "Ruby Red Chrysanthemum",
     "image copy 184.png": "Ixora Pink Plant",
-    "image copy 185.png": "Chrysanthemum Purple",
     "image copy 186.png": "Parijat",
     "image copy 187.png": "Cristata Lavender",
     "image copy 188.png": "Singapuri Ixora Sandal",
@@ -147,40 +138,33 @@ const FLOWERING_PLANTS_MAP = {
     "image copy 192.png": "Plumeria Alba",
     "image copy 193.png": "Plumeria Obtusa",
     "image copy 194.png": "Allamanda Purple",
-    "image copy 196.png": "Marigold Yellow",
-    "image copy 197.png": "Chrysanthemum Sevanthi",
-    "image copy 198.png": "Sevanthi Paper Yellow",
-    "image copy 199.png": "Chrysanthemum Kashmir Red"
+    "image copy 197.png": "Chrysanthemum Sevanthi"
 };
 
 // Construct ALL category by combining unique images
 const ALL_COLLECTION_IMAGES = Array.from(new Set([
     ...PLANTS_COLLECTION_DATA.outdoor.images.map(getSrc),
+    ...PLANTS_COLLECTION_DATA.avenue.images.map(getSrc),
     ...PLANTS_COLLECTION_DATA.indoor.images.map(getSrc),
+    ...PLANTS_COLLECTION_DATA.palm.images.map(getSrc),
     ...PLANTS_COLLECTION_DATA.flowering.images.map(getSrc),
     ...PLANTS_COLLECTION_DATA.fruit.images.map(getSrc),
     ...PLANTS_COLLECTION_DATA.ficus.images.map(getSrc)
 ]));
 
-// Exactly 10 Curated Gallery Photographs
+// Curated 11 Gallery Photographs
 const GALLERY_ITEMS = [
-    // 3 Nursery Landscapes
-    { src: "image copy 104.png", category: "nursery", title: "Nursery Rows Cultivation", sub: "Nursery Landscapes" },
-    { src: "image copy 105.png", category: "nursery", title: "Sapota Plantation Saplings", sub: "Nursery Landscapes" },
-    { src: "image copy 122.png", category: "nursery", title: "Greenhouse Saplings", sub: "Nursery Landscapes" },
-
-    // 3 Exotic Collections
-    { src: "image copy 130.png", category: "exotic", title: "Miyazaki Exotic Mangoes", sub: "Exotic Collections" },
-    { src: "image copy 111.png", category: "exotic", title: "Harvested Exotic Palm Fruit", sub: "Exotic Collections" },
-    { src: "image copy 133.png", category: "exotic", title: "Grafted Rare Fruit Plants", sub: "Exotic Collections" },
-
-    // 2 Lush Foliage
-    { src: "image copy 125.png", category: "greens", title: "Cinnamon & Spice Foliage", sub: "Lush Foliage" },
-    { src: "image copy 128.png", category: "greens", title: "Tropical Herbaceous Garden", sub: "Lush Foliage" },
-
-    // 2 Loading & Dispatch
-    { src: "image copy 115.png", category: "dispatch", title: "Plant Packing & Dispatch", sub: "Loading & Dispatch" },
-    { src: "image copy 120.png", category: "dispatch", title: "Wholesale Shipment Ready", sub: "Loading & Dispatch" }
+    { src: "image copy 5.png", category: "gallery", title: "Ornamental Greens Collection", sub: "Our Green Gallery" },
+    { src: "image copy 11.png", category: "gallery", title: "Lush Foliage Variety", sub: "Our Green Gallery" },
+    { src: "image copy 56.png", category: "gallery", title: "Avenue & Garden Specimen", sub: "Our Green Gallery" },
+    { src: "image copy 87.png", category: "gallery", title: "Tropical Palm Collection", sub: "Our Green Gallery" },
+    { src: "image copy 159.png", category: "gallery", title: "Sri Durga Sai Teja Nursery Grounds", sub: "Our Green Gallery" },
+    { src: "image copy 202.png", category: "gallery", title: "Exotic Botanical Specimen", sub: "Our Green Gallery" },
+    { src: "image copy 208.png", category: "gallery", title: "Nursery Showcase Collection", sub: "Our Green Gallery" },
+    { src: "image copy 209.png", category: "gallery", title: "Nursery Green Display", sub: "Our Green Gallery" },
+    { src: "image copy 210.png", category: "gallery", title: "Cultivated Garden Greenery", sub: "Our Green Gallery" },
+    { src: "image copy 211.png", category: "gallery", title: "Fresh Nursery Foliage", sub: "Our Green Gallery" },
+    { src: "image copy 212.png", category: "gallery", title: "Acclimatized Plant Collection", sub: "Our Green Gallery" }
 ];
 
 // Active State for Lightbox
@@ -446,6 +430,7 @@ function renderPlantsGrid(filter = 'all') {
     const container = document.getElementById('plantsGridContainer');
     if (!container) return;
 
+    if (filter === 'palms') filter = 'palm';
     currentPlantsFilter = filter;
     let imagesList = [];
     let categoryTitle = "All Plants";
@@ -470,7 +455,7 @@ function renderPlantsGrid(filter = 'all') {
 
         if (hasName) {
             return `
-                <div class="plant-grid-item plant-card-named" data-index="${index}" data-src="${encodedSrc}" data-category="${categoryTitle}" data-plant-name="${plantName}" style="aspect-ratio: auto; height: auto; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border-radius: 18px; border: 1px solid rgba(27, 67, 36, 0.12);">
+                <div class="plant-grid-item plant-card-named plant-pop-hidden" data-index="${index}" data-src="${encodedSrc}" data-category="${categoryTitle}" data-plant-name="${plantName}" style="aspect-ratio: auto; height: auto; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border-radius: 18px; border: 1px solid rgba(27, 67, 36, 0.12);">
                     <div class="plant-grid-img-wrap" style="aspect-ratio: 1 / 1; height: auto; width: 100%; flex-shrink: 0; position: relative; overflow: hidden; background: #F4F6F0;">
                         <img src="${encodedSrc}" 
                              alt="${plantName} - Sri Durga Sai Teja Nursery" 
@@ -495,7 +480,7 @@ function renderPlantsGrid(filter = 'all') {
             `;
         }
         return `
-            <div class="plant-grid-item" data-index="${index}" data-src="${encodedSrc}" data-category="${categoryTitle}">
+            <div class="plant-grid-item plant-pop-hidden" data-index="${index}" data-src="${encodedSrc}" data-category="${categoryTitle}">
                 <div class="plant-grid-img-wrap">
                     <img src="${encodedSrc}" 
                          alt="${categoryTitle} Specimen - Sri Durga Sai Teja Nursery" 
@@ -509,6 +494,27 @@ function renderPlantsGrid(filter = 'all') {
             </div>
         `;
     }).join('');
+
+    // Staggered scroll-triggered pop-up reveal for plant cards
+    const cards = container.querySelectorAll('.plant-grid-item.plant-pop-hidden');
+    if ('IntersectionObserver' in window) {
+        let batchIdx = 0;
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = (batchIdx % 8) * 55;
+                    batchIdx++;
+                    setTimeout(() => {
+                        entry.target.classList.remove('plant-pop-hidden');
+                    }, delay);
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05, rootMargin: '0px 0px -15px 0px' });
+        cards.forEach(c => cardObserver.observe(c));
+    } else {
+        cards.forEach(c => c.classList.remove('plant-pop-hidden'));
+    }
 
     // Update active pill button state
     const pills = document.querySelectorAll('.plant-pill-btn');
@@ -684,7 +690,7 @@ function renderGallery() {
 
     GALLERY_ITEMS.forEach((item, idx) => {
         const card = document.createElement('div');
-        card.className = 'gallery-item reveal-init';
+        card.className = 'gallery-item gallery-pop-hidden';
 
         const encodedSrc = encodeURI(item.src);
         card.innerHTML = `
@@ -708,14 +714,26 @@ function renderGallery() {
         grid.appendChild(card);
     });
 
-    // Staggered smooth entrance animation
-    setTimeout(() => {
-        grid.querySelectorAll('.gallery-item').forEach((item, i) => {
-            setTimeout(() => {
-                item.classList.add('reveal-visible');
-            }, i * 50);
-        });
-    }, 40);
+    // Smooth sequential scroll-triggered pop-up reveal when Our Green Gallery enters viewport
+    const galleryCards = grid.querySelectorAll('.gallery-item.gallery-pop-hidden');
+    if ('IntersectionObserver' in window) {
+        let gIdx = 0;
+        const galleryObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = (gIdx % 6) * 85;
+                    gIdx++;
+                    setTimeout(() => {
+                        entry.target.classList.remove('gallery-pop-hidden');
+                    }, delay);
+                    galleryObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+        galleryCards.forEach(c => galleryObserver.observe(c));
+    } else {
+        galleryCards.forEach(c => c.classList.remove('gallery-pop-hidden'));
+    }
 }
 
 function initGalleryFilter() {
